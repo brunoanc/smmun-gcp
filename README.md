@@ -34,6 +34,7 @@ Supporting documentation:
 - [Data model and processing flow](./docs/data-model.md)
 - [Security design](./docs/security.md)
 - [Threat model](./docs/threat-model.md)
+- [Operations](./docs/operations.md)
 
 ## Stack
 

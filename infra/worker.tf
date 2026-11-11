@@ -193,6 +193,7 @@ resource "google_cloud_scheduler_job" "outbox_sweep" {
   region      = var.region
   schedule    = var.outbox_sweep_schedule
   time_zone   = "Etc/UTC"
+  paused      = !var.registration_enabled
 
   pubsub_target {
     topic_name = google_pubsub_topic.outbox_sweep.id

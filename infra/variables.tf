@@ -2,6 +2,12 @@ variable "project_id" {
   type = string
 }
 
+variable "registration_enabled" {
+  description = "Whether the registration API and outbox scheduler are enabled."
+  type        = bool
+  default     = true
+}
+
 variable "region" {
   type    = string
   default = "us-central1"

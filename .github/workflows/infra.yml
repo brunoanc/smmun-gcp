@@ -1,6 +1,7 @@
 name: Apply Terraform
 
 on:
+  workflow_dispatch:
   push:
     branches: [main]
     paths:
@@ -19,6 +20,7 @@ concurrency:
 
 env:
   TF_IN_AUTOMATION: true
+  TF_VAR_registration_enabled: ${{ vars.REGISTRATION_ENABLED || 'true' }}
   RESEND_SECRET_NAME: resend-api-key
 
 jobs:

@@ -4,6 +4,11 @@ resource "google_cloud_run_v2_service" "api" {
   location = var.region
   ingress  = "INGRESS_TRAFFIC_ALL"
 
+  scaling {
+    scaling_mode          = var.registration_enabled ? "AUTOMATIC" : "MANUAL"
+    manual_instance_count = var.registration_enabled ? null : 0
+  }
+
   template {
     service_account = google_service_account.api.email
 
