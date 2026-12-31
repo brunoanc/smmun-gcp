@@ -1,6 +1,7 @@
 name: Deploy frontend
 
 on:
+  workflow_dispatch:
   push:
     branches: [main]
     paths:
@@ -52,6 +53,10 @@ jobs:
 
       - name: Build frontend
         working-directory: front/smmun-svelte
+        env:
+          VITE_ENABLE_REGISTRATION: ${{ vars.VITE_ENABLE_REGISTRATION }}
+          VITE_DELEGATION_API_URL: ${{ vars.VITE_DELEGATION_API_URL }}
+          VITE_FACULTY_API_URL: ${{ vars.VITE_FACULTY_API_URL }}
         run: npm run build
 
       - name: Install Firebase CLI
